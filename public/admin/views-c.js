@@ -24,16 +24,23 @@ export async function customizer() {
     h('div', { class: 'form-grid' }, field('خط العناوين', select(FONTS.map((f) => [f, f]), draft.theme.font_display, { onchange: (e) => { draft.theme.font_display = e.target.value; touch('theme'); } })), field('خط النص', select(FONTS.map((f) => [f, f]), draft.theme.font_body, { onchange: (e) => { draft.theme.font_body = e.target.value; touch('theme'); } }))),
     field(`استدارة الحواف: ${draft.theme.radius}px`, input({ type: 'range', min: 0, max: 28, value: draft.theme.radius, oninput: (e) => { draft.theme.radius = Number(e.target.value); e.target.closest('.field').querySelector('label').textContent = `استدارة الحواف: ${e.target.value}px`; touch('theme'); } })),
     h('button', { class: 'btn btn-ghost btn-sm', style: { justifySelf: 'start' }, onclick: () => { Object.assign(draft.theme.colors, { ink: '#18323A', navy: '#174D5B', primary: '#16869A', primary_bright: '#36AFC0', accent: '#B9DD76', surface: '#F4F9F8', white: '#FFFFFF', muted: '#657B80' }); touch('theme'); toast('أُعيدت ألوان AURORA — اضغط حفظ للتثبيت'); location.hash = '#/customize'; } }, 'استعادة ألوان برايت الافتراضية'));
-  /* Hero */
-  const slidesBox = h('div', { style: { display: 'grid', gap: '12px' } });
-  const drawSlides = () => slidesBox.replaceChildren(...draft.hero.slides.map((s, i) => h('div', { class: 'opt-box' },
-    h('div', { class: 'row sb' }, h('b', {}, `شريحة ${i + 1}`), h('div', { class: 'row', style: { gap: '2px' } }, i > 0 && h('button', { class: 'btn-icon', 'aria-label': 'أعلى', onclick: () => { [draft.hero.slides[i - 1], draft.hero.slides[i]] = [s, draft.hero.slides[i - 1]]; touch('hero', drawSlides); } }, icon('up')), i < draft.hero.slides.length - 1 && h('button', { class: 'btn-icon', 'aria-label': 'أسفل', onclick: () => { [draft.hero.slides[i + 1], draft.hero.slides[i]] = [s, draft.hero.slides[i + 1]]; touch('hero', drawSlides); } }, icon('down')), h('button', { class: 'btn-icon', 'aria-label': 'حذف', style: { color: 'var(--danger)' }, onclick: () => { draft.hero.slides.splice(i, 1); touch('hero', drawSlides); } }, icon('trash')))),
-    ...[['title', 'العنوان الرئيسي', 120], ['text', 'الوصف القصير', 300], ['badge', 'شارة صغيرة (مثل: عرض محدود)', 40], ['cta_label', 'نص الزر', 40], ['cta_link', 'رابط الزر (مثال: /c/اسم-القسم أو https://…)', 300]].map(([k, l, max]) => field(l, input({ value: s[k], maxlength: max, dir: k === 'cta_link' ? 'ltr' : null, oninput: (e) => { s[k] = e.target.value; touch('hero'); } }))),
-    imageField('صورة الكمبيوتر', s.image_desktop, (v) => { s.image_desktop = v; touch('hero'); }), imageField('صورة الموبايل (اختيارية)', s.image_mobile, (v) => { s.image_mobile = v; touch('hero'); }),
-    h('div', { class: 'form-grid' }, field('محاذاة النص', select([['start', 'بداية'], ['center', 'وسط'], ['end', 'نهاية']], s.align, { onchange: (e) => { s.align = e.target.value; touch('hero'); } })), field('لون النص', input({ type: 'color', value: s.text_color, oninput: (e) => { s.text_color = e.target.value; touch('hero'); } }))),
-    field(`تعتيم الصورة: ${s.overlay}%`, input({ type: 'range', min: 0, max: 90, value: s.overlay, oninput: (e) => { s.overlay = Number(e.target.value); e.target.closest('.field').querySelector('label').textContent = `تعتيم الصورة: ${e.target.value}%`; touch('hero'); } })))), draft.hero.slides.length < 8 ? h('button', { class: 'btn btn-ghost btn-sm', style: { justifySelf: 'start' }, onclick: () => { draft.hero.slides.push({ title: '', text: '', badge: '', cta_label: '', cta_link: '', image_desktop: null, image_mobile: null, text_color: '#ffffff', overlay: 45, align: 'start' }); touch('hero', drawSlides); } }, icon('plus'), 'إضافة شريحة') : null);
-  drawSlides();
-  const hero = panel('الواجهة الافتتاحية (Hero)', h('p', { class: 'hint', style: { margin: 0 } }, 'أضف شريحة واحدة أو أكثر. بدون شرائح تظهر واجهة نصية بألوان الهوية.'), slidesBox, check('تشغيل تلقائي', draft.hero.autoplay, (v) => { draft.hero.autoplay = v; touch('hero'); }), field('مدة كل شريحة (ثوانٍ)', input({ type: 'number', min: 3, max: 20, value: draft.hero.interval, oninput: (e) => { draft.hero.interval = Number(e.target.value) || 6; touch('hero'); } })));
+  /* صورة واجهة المتجر فقط — بدون عناوين أو أزرار */
+  const currentHeroImage = draft.hero.slides.find((s) => s.image_desktop)?.image_desktop || null;
+  draft.hero.slides = currentHeroImage ? [{
+    title: '', text: '', badge: '', cta_label: '', cta_link: '',
+    image_desktop: currentHeroImage, image_mobile: null,
+    text_color: '#ffffff', overlay: 0, align: 'start'
+  }] : [];
+  const heroImage = panel('صورة واجهة المتجر',
+    h('p', { class: 'hint', style: { margin: 0 } }, 'ارفع صورة الواجهة من جهازك أو اخترها من مكتبة الصور. ستظهر الصورة وحدها بدون أي كلام أو أزرار فوقها.'),
+    imageField('صورة الواجهة الرئيسية', currentHeroImage, (v) => {
+      draft.hero.slides = v ? [{
+        title: '', text: '', badge: '', cta_label: '', cta_link: '',
+        image_desktop: v, image_mobile: null,
+        text_color: '#ffffff', overlay: 0, align: 'start'
+      }] : [];
+      touch('hero');
+    }, { hint: 'يفضّل صورة أفقية عالية الجودة بنسبة 16:9.' }));
   /* أقسام الصفحة الرئيسية */
   const secBox = h('div', { style: { display: 'grid', gap: '8px' } });
   const drawSecs = () => secBox.replaceChildren(...draft.home.sections.map((s, i) => h('div', { class: 'sect-item' },
@@ -67,7 +74,7 @@ export async function customizer() {
   }, e.currentTarget) }, 'حفظ التغييرات');
   const dev = (label, cls) => h('button', { class: 'btn btn-ghost btn-sm', onclick: () => { frame.className = cls; } }, label);
   return h('div', { class: 'content' }, h('div', { class: 'cz' },
-    h('div', { class: 'cz-panel' }, brand, theme, hero, home, texts, contact, commerce, seo, h('div', { class: 'sticky-save' }, save, status)),
+    h('div', { class: 'cz-panel' }, brand, theme, heroImage, home, texts, contact, commerce, seo, h('div', { class: 'sticky-save' }, save, status)),
     h('div', { class: 'cz-frame' }, h('div', { class: 'devices' }, dev('كمبيوتر', ''), dev('موبايل', 'mobile'), h('a', { class: 'btn btn-ghost btn-sm', href: '/', target: '_blank', style: { marginInlineStart: 'auto' } }, 'فتح المتجر')), frame)));
 }
 
