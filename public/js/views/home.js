@@ -5,10 +5,10 @@ import { productCard, catCard, sectionHead, skeletonGrid } from './shared.js';
 function hero() {
   const slide = S().hero?.slides?.find((s) => s.image_desktop);
   if (!slide) return null;
-  const image = h('img', { src: mediaSrc(slide.image_desktop), alt: '', fetchpriority: 'high', loading: 'eager' });
+  const image = h('img', { src: mediaSrc(slide.image_desktop), alt: '', fetchpriority: 'high', loading: 'eager', style: { objectFit: 'contain' } });
   const picture = h('picture', {}, slide.image_mobile ? h('source', { media: '(max-width:720px)', srcset: mediaSrc(slide.image_mobile) }) : null, image);
   return h('section', { class: 'hero container', 'aria-label': 'صورة واجهة المتجر' },
-    h('div', { class: 'hero-box hero-image-only' },
+    h('div', { class: 'hero-box hero-image-only', style: { aspectRatio: '16 / 9', minHeight: '0', background: '#fff' } },
       h('div', { class: 'hero-slide on', style: { '--ov': 0 }, 'aria-hidden': 'false' }, picture)));
 }
 const HREF = { featured: '/search?section=featured', deals: '/search?section=deals', best: '/search?section=best', latest: '/search?section=latest', highlight: '/search?section=highlight', suggested: '/search?section=suggested' };
