@@ -17,7 +17,7 @@ function authScreen(needsSetup) {
       .then(start).catch((x) => { err.textContent = errMsg(x); err.hidden = false; btn.disabled = false; }); } },
     h('h1', {}, needsSetup ? 'إعداد لوحة الإدارة' : 'تسجيل دخول الإدارة'), needsSetup ? h('p', { class: 'hint', style: { margin: 0 } }, 'أنشئ حساب المدير الأول. رمز الإعداد هو قيمة السر ADMIN_SETUP_TOKEN المضبوط في Cloudflare.') : null,
     needsSetup ? field('رمز الإعداد', f.token) : null, field('اسم المستخدم', f.username), field('كلمة المرور', f.password, needsSetup ? '10 أحرف على الأقل' : null), err, h('button', { class: 'btn btn-primary', type: 'submit' }, needsSetup ? 'إنشاء الحساب والدخول' : 'دخول'));
-  clear(app).append(h('div', { class: 'login' }, form)); f[needsSetup ? 'token' : 'username'].focus();
+  clear(app).append(h('div', { class: 'login' }, h('div', { class: 'login-brand' }, h('span', { class: 'brand-mark' }, 'س'), h('div', {}, h('b', {}, 'مؤسسة سينا'), h('small', {}, 'إدارة المتجر باحتراف'))), form)); f[needsSetup ? 'token' : 'username'].focus();
 }
 
 async function shell() {
@@ -27,10 +27,10 @@ async function shell() {
   const closeSide = () => { side.classList.remove('open'); scrim.classList.remove('open'); };
   const logout = async () => { await api('/api/admin/logout', { method: 'POST' }).catch(() => {}); location.hash = ''; location.reload(); };
   let badge;
-  side.append(h('div', { class: 'side-brand' }, h('i'), ctx.settings.brand.name || 'لوحة الإدارة'), h('nav', {}, NAV.map(([k, l, ic]) => h('a', { href: '#/' + k, 'data-r': k }, icon(ic), l, k === 'orders' ? (badge = h('span', { class: 'n', hidden: true })) : null))),
+  side.append(h('div', { class: 'side-brand' }, h('span', { class: 'admin-mark' }, 'س'), h('div', { class: 'admin-brand-copy' }, h('b', {}, ctx.settings.brand.name || 'مؤسسة سينا'), h('small', {}, 'إدارة المتجر والمبيعات'))), h('nav', {}, NAV.map(([k, l, ic]) => h('a', { href: '#/' + k, 'data-r': k }, icon(ic), l, k === 'orders' ? (badge = h('span', { class: 'n', hidden: true })) : null))),
     h('div', { class: 'side-foot' }, h('a', { href: '/', target: '_blank' }, icon('home'), 'عرض المتجر'), h('button', { onclick: logout }, icon('out'), 'تسجيل الخروج')));
   scrim.addEventListener('click', closeSide);
-  main.append(h('header', { class: 'top' }, h('button', { class: 'btn-icon burger', 'aria-label': 'القائمة', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, icon('menu')), title), content);
+  main.append(h('header', { class: 'top' }, h('button', { class: 'btn-icon burger', 'aria-label': 'القائمة', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, icon('menu')), title, h('span', { class: 'top-spacer' }), h('a', { class: 'top-store-link', href: '/', target: '_blank' }, icon('external'), 'معاينة المتجر')), content);
   clear(app).append(h('div', { class: 'shell' }, side, main), scrim);
   let token = 0;
   async function render() {
@@ -57,7 +57,11 @@ async function start() {
     if (!st.authenticated) return authScreen(st.needs_setup);
     const [me, s] = await Promise.all([api('/api/admin/me'), api('/api/admin/settings')]);
     ctx.admin = me.admin; ctx.settings = s.settings;
-    const t = ctx.settings.theme; const r = document.documentElement.style; // الألوان من هوية المتجر
+    const t = ctx.settings.theme; const r = document.documentElement.style;
+    for (const [k, v] of Object.entries(t.colors || {})) r.setProperty('--' + k, v);
+    r.setProperty('--font-display', "'" + t.font_display + "',system-ui,sans-serif");
+    r.setProperty('--font-body', "'" + t.font_body + "',system-ui,sans-serif");
+    r.setProperty('--radius', t.radius + 'px');
     await shell();
   } catch (e) { clear(app).append(h('div', { class: 'login' }, h('div', { class: 'card' }, h('h1', {}, 'تعذر التحميل'), h('div', { class: 'err-box' }, errMsg(e)), h('button', { class: 'btn btn-primary', onclick: start }, 'إعادة المحاولة')))); }
 }
