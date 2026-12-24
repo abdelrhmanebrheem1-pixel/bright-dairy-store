@@ -1,36 +1,19 @@
-# تعليمات Cloudflare (خطوة بخطوة)
+# Cloudflare — برايت لمنتجات الألبان
 
-المتطلبات: حساب Cloudflare مجاني، Node.js 20+.
+تم إنشاء الموارد الفعلية وربطها في `wrangler.toml`:
+- Worker: `bright-dairy-store`
+- D1: `bright-dairy-db`
+- KV: `bright-dairy-media` (Binding name: `MEDIA_KV`)
 
-```bash
-npm install
-npx wrangler login
+## النشر من GitHub Actions
+أضف `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` إلى GitHub repository secrets، ثم ادفع تحديثًا إلى `main`. سيجري الاختبار ثم تطبيق migrations ونشر Worker.
 
-# 1) قاعدة البيانات
-npx wrangler d1 create bright-dairy-db
-#   انسخ database_id الناتج إلى wrangler.toml (قسم d1_databases)
+## الإعداد الأول
+في Cloudflare Dashboard افتح Worker `bright-dairy-store` ثم Settings → Variables and Secrets. أضف Secret باسم `ADMIN_SETUP_TOKEN` بقيمة عشوائية طويلة لا تقل عن 16 حرفًا. افتح بعدها `/admin/` وأنشئ المدير الأول؛ شاشة الإعداد تعمل مرة واحدة فقط.
 
-# 2) تخزين الصور
-npx wrangler kv namespace create MEDIA_KV
-#   انسخ id الناتج إلى wrangler.toml (قسم kv_namespaces)
+## الموارد
+- D1 Database ID: `42ca5216-c428-403a-840a-1b401eceebab`
+- KV Namespace ID: `6ed50fb7cc464b79878770336e028433`
+- Cron: `17 3 * * *` (تنظيف الجلسات وحدود الطلبات).
 
-# 3) تطبيق الـ Migrations على قاعدة الإنتاج
-npx wrangler d1 migrations apply bright-dairy-db --remote
-
-# 4) السر الوحيد المطلوب (16 حرفًا على الأقل، عشوائي وطويل)
-npx wrangler secret put ADMIN_SETUP_TOKEN
-
-# 5) النشر
-npx wrangler deploy
-```
-بعد النشر يظهر رابط `*.workers.dev`. افتح `/admin/` وأكمل الإعداد الأول. لربط نطاقك: Workers & Pages → الـ Worker → Settings → Domains & Routes.
-
-## ملاحظات
-- كل **Migration جديدة** تضعها في `migrations/` بأرقام متتابعة ثم أعد تنفيذ الأمر في الخطوة 3.
-- لا تحذف المدير: لإعادة تعيين كلمة المرور نفّذ `npx wrangler d1 execute bright-dairy-db --remote --command "DELETE FROM admin_users"` ثم أعد الإعداد الأول بالسر.
-- المهام المجدولة (Cron يوميًا 03:17 UTC) تنظّف الجلسات المنتهية وسجل Rate Limit.
-- راقب الاستهلاك المجاني: D1 (قراءات/كتابات الصفوف) وKV (1000 كتابة/يوم) وWorkers (100,000 طلب/يوم).
-
-
-## النشر من الهاتف باستخدام GitHub Actions
-المشروع يحتوي على `.github/workflows/deploy.yml`. ارفع محتويات مجلد المشروع إلى جذر مستودع GitHub، ثم أضف Secrets الموضحة في `docs/GITHUB.md`. بعد إنشاء D1 وKV مرة واحدة وإضافة المعرّفات، يكفي Push إلى `main` لبدء النشر. لا تضع API Token أو سر المدير داخل `wrangler.toml` أو ملفات المشروع.
+لا توجد بوابة دفع إلكتروني مدمجة؛ يمكن تفعيل الدفع عند الاستلام وطرق الدفع اليدوية من لوحة الإدارة.
