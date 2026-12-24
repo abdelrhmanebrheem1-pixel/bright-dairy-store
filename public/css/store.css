@@ -326,3 +326,32 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;font-weight
 @media (min-width:721px){.toasts{bottom:24px}}
 @media print{.header,.footer,.bottomnav,.announce{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero-bar button.on::after{animation:none;transform:scaleX(1)}}
+
+
+/* مؤسسة سينا — لمسات الهوية الجديدة */
+:root{--radius:16px;--shadow-1:0 4px 18px rgba(23,43,77,.07),0 1px 3px rgba(23,43,77,.04);--shadow-2:0 16px 48px rgba(23,43,77,.16)}
+body{background:#f5f7fa}
+.announce{background:#172b4d;letter-spacing:.1px}
+.announce b{color:#e5c37a}
+.header{box-shadow:0 2px 14px rgba(23,43,77,.04)}
+.brand{font-weight:700;letter-spacing:-.3px}
+.brand span{color:#172b4d}
+.catnav a.on,.catnav a:hover{color:#0d9488;border-color:#d6a84f}
+.hero{padding-top:20px}
+.hero-box{box-shadow:0 12px 32px rgba(23,43,77,.08)}
+.hero-image-only .hero-slide::before{display:none}
+.section{padding-block:34px 10px}
+.section-head{margin-bottom:18px}
+.section-head h2{font-weight:700;letter-spacing:-.35px}
+.cats{gap:16px}
+.cat-card{border-radius:18px;box-shadow:0 8px 24px rgba(23,43,77,.08)}
+.cat-ph{background:linear-gradient(145deg,#172b4d 0%,#0d9488 72%,#d6a84f 150%)}
+.pcard{border-color:#e9edf3;border-radius:17px;box-shadow:0 3px 14px rgba(23,43,77,.035)}
+.pcard:hover{border-color:#b7d8d2;box-shadow:0 12px 28px rgba(23,43,77,.09)}
+.pcard-img{background:#f1f4f7}
+.pcard-name{font-weight:600}
+.btn-primary{background:#0d9488}
+.btn-primary:hover:not([disabled]){background:#087c73}
+.btn-lime{background:#d6a84f;color:#172033}
+.footer{background:#172b4d}
+@media(max-width:720px){.hero{padding-top:12px}.section{padding-block:24px 6px}.cats{gap:10px}.cat-card{border-radius:14px}}
