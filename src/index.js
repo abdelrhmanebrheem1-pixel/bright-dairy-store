@@ -40,7 +40,13 @@ async function handle(request, env) {
   if (p === '/sitemap.xml') return sitemap(env, url);
   if (p === '/robots.txt') return robots(url);
   if (SHELL.test(p)) return serveShell(env, request, url);
-  let res = await env.ASSETS.fetch(request);
+  // Admin is a static SPA: serve its HTML entry explicitly so /admin and /admin/
+  // are never interpreted as a file without an extension (and downloaded as "admin").
+  if (p === '/admin') return Response.redirect(new URL('/admin/', url), 308);
+  const assetRequest = p === '/admin/'
+    ? new Request(new URL('/admin/index.html', url), { headers: request.headers })
+    : request;
+  let res = await env.ASSETS.fetch(assetRequest);
   if (res.status === 404) {
     const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
     return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
