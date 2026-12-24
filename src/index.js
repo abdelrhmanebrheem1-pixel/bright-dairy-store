@@ -53,7 +53,7 @@ async function handle(request, env) {
   }
   // Ensure static assets have a browser-recognized MIME type.
   if (res.ok && !res.headers.get('content-type')) {
-    const ext = p.split('.').pop().toLowerCase();
+    const ext = new URL(assetRequest.url).pathname.split('.').pop().toLowerCase();
     const mime = {
       js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
       json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8',
