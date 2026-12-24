@@ -1,0 +1,2 @@
+# انسخ إلى .dev.vars للتطوير المحلي فقط
+ADMIN_SETUP_TOKEN=change-me-to-a-long-random-string
