@@ -1,7 +1,7 @@
 import { h, icon, api, toast, ctx, field, input, select, check, errMsg, guard, toMinor, fromMinor, imageField, confirmBox } from './core.js';
 
 const FONTS = ['Readex Pro', 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Almarai', 'Noto Kufi Arabic', 'Alexandria', 'Changa', 'El Messiri', 'Rubik'];
-const COLORS = [['ink', 'الأسود الليلي'], ['navy', 'الكحلي العميق'], ['primary', 'البنفسجي الأساسي'], ['primary_bright', 'البنفسجي الفاتح'], ['accent', 'لون التمييز (الليموني)'], ['surface', 'خلفية الصفحة'], ['white', 'الأبيض'], ['muted', 'لون النص الثانوي']];
+const COLORS = [['ink', 'لون النص الرئيسي'], ['navy', 'الكحلي المؤسسي'], ['primary', 'التركواز الأساسي'], ['primary_bright', 'التركواز الفاتح'], ['accent', 'الذهبي المميز'], ['surface', 'خلفية المتجر'], ['white', 'الأبيض'], ['muted', 'النص الثانوي']];
 const SECT_NAMES = { categories: 'الأقسام', featured: 'مختارات المتجر', deals: 'عروض اليوم', best: 'الأكثر مبيعًا', latest: 'أحدث المنتجات', highlight: 'المنتجات المميزة', suggested: 'منتجات مقترحة' };
 
 export async function customizer() {
@@ -23,7 +23,7 @@ export async function customizer() {
   const theme = panel('الألوان والخطوط', h('div', { class: 'color-row' }, COLORS.map(([k, l]) => h('label', {}, h('input', { type: 'color', value: draft.theme.colors[k], oninput: (e) => { draft.theme.colors[k] = e.target.value; touch('theme'); } }), l))),
     h('div', { class: 'form-grid' }, field('خط العناوين', select(FONTS.map((f) => [f, f]), draft.theme.font_display, { onchange: (e) => { draft.theme.font_display = e.target.value; touch('theme'); } })), field('خط النص', select(FONTS.map((f) => [f, f]), draft.theme.font_body, { onchange: (e) => { draft.theme.font_body = e.target.value; touch('theme'); } }))),
     field(`استدارة الحواف: ${draft.theme.radius}px`, input({ type: 'range', min: 0, max: 28, value: draft.theme.radius, oninput: (e) => { draft.theme.radius = Number(e.target.value); e.target.closest('.field').querySelector('label').textContent = `استدارة الحواف: ${e.target.value}px`; touch('theme'); } })),
-    h('button', { class: 'btn btn-ghost btn-sm', style: { justifySelf: 'start' }, onclick: () => { Object.assign(draft.theme.colors, { ink: '#18323A', navy: '#174D5B', primary: '#16869A', primary_bright: '#36AFC0', accent: '#B9DD76', surface: '#F4F9F8', white: '#FFFFFF', muted: '#657B80' }); touch('theme'); toast('أُعيدت ألوان AURORA — اضغط حفظ للتثبيت'); location.hash = '#/customize'; } }, 'استعادة ألوان برايت الافتراضية'));
+    h('button', { class: 'btn btn-ghost btn-sm', style: { justifySelf: 'start' }, onclick: () => { Object.assign(draft.theme.colors, { ink: '#172033', navy: '#172B4D', primary: '#0D9488', primary_bright: '#2DD4BF', accent: '#D6A84F', surface: '#F5F7FA', white: '#FFFFFF', muted: '#667085' }); touch('theme'); toast('أُعيدت ألوان AURORA — اضغط حفظ للتثبيت'); location.hash = '#/customize'; } }, 'استعادة ألوان برايت الافتراضية'));
   /* صورة واجهة المتجر فقط — بدون عناوين أو أزرار */
   const currentHeroImage = draft.hero.slides.find((s) => s.image_desktop)?.image_desktop || null;
   draft.hero.slides = currentHeroImage ? [{
