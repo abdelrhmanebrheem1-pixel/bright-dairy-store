@@ -83,7 +83,7 @@ window.addEventListener('popstate', render);
 const A = (href, cls, ...k) => h('a', { href, class: cls, 'data-link': '' }, ...k);
 export function logoNode() {
   const b = S().brand;
-  return h('a', { class: 'brand', href: '/', 'data-link': '', 'aria-label': b.name || 'الرئيسية' }, b.logo && h('img', { src: mediaSrc(b.logo), alt: b.name || 'الشعار', width: 120, height: 40 }), b.name && h('span', {}, b.name));
+  return h('a', { class: 'brand', href: '/', 'data-link': '', 'aria-label': b.name || 'الرئيسية' }, b.logo ? h('img', { src: mediaSrc(b.logo), alt: b.name || 'الشعار', width: 120, height: 40 }) : h('span', { class: 'brand-mark' }, 'س'), b.name && h('span', {}, b.name));
 }
 function searchBox() {
   const input = h('input', { type: 'search', placeholder: 'ابحث عن منتج…', 'aria-label': 'بحث', autocomplete: 'off', value: new URLSearchParams(location.search).get('q') || '' });
