@@ -1,14 +1,14 @@
-/* Bright Dairy — الهوية الافتراضية قابلة للتغيير من لوحة الإدارة */
+/* مؤسسة سينا — هوية تجارية قابلة للتخصيص من لوحة الإدارة */
 :root {
   /* ألوان الهوية (تُستبدل ديناميكيًا من إعدادات المتجر) */
-  --ink: #18323A;
-  --navy: #174D5B;
-  --primary: #16869A;
-  --primary-bright: #36AFC0;
-  --accent: #B9DD76;
-  --surface: #F4F9F8;
+  --ink: #172033;
+  --navy: #172B4D;
+  --primary: #0D9488;
+  --primary-bright: #2DD4BF;
+  --accent: #D6A84F;
+  --surface: #F5F7FA;
   --white: #FFFFFF;
-  --muted: #657B80;
+  --muted: #667085;
   /* مشتقات تتبع الألوان تلقائيًا */
   --line: color-mix(in srgb, var(--ink) 11%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
@@ -20,7 +20,7 @@
   --ok-soft: #E4F6EE;
   --warn: #B7791F;
   /* خطوط */
-  --font-display: 'Readex Pro', system-ui, sans-serif;
+  --font-display: 'Alexandria', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   /* هندسة */
   --radius: 14px;
