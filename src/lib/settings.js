@@ -7,21 +7,21 @@ export const SECTION_IDS = ['categories', 'featured', 'deals', 'best', 'latest',
 export const COLOR_KEYS = ['ink', 'navy', 'primary', 'primary_bright', 'accent', 'surface', 'white', 'muted'];
 
 export const DEFAULTS = {
-  brand: { name: 'برايت لمنتجات الألبان', tagline: 'طازة كل يوم… وجودة تستاهلها', description: 'وجهتك لمنتجات الألبان الطازجة والجبن والزبدة وكل احتياجات بيتك، بجودة نختارها بعناية.', logo: null, favicon: null },
+  brand: { name: 'مؤسسة سينا', tagline: 'كل احتياجات بيتك في مكان واحد', description: 'وجهتك المتكاملة للمنظفات ومستحضرات التجميل والأدوات المنزلية، اختيارات متنوعة وجودة تثق بها وأسعار تناسب بيتك.', logo: null, favicon: null },
   theme: {
-    colors: { ink: '#18323A', navy: '#174D5B', primary: '#16869A', primary_bright: '#36AFC0', accent: '#B9DD76', surface: '#F4F9F8', white: '#FFFFFF', muted: '#657B80' },
-    font_display: 'Readex Pro', font_body: 'IBM Plex Sans Arabic', radius: 14,
+    colors: { ink: '#172033', navy: '#172B4D', primary: '#0D9488', primary_bright: '#2DD4BF', accent: '#D6A84F', surface: '#F5F7FA', white: '#FFFFFF', muted: '#667085' },
+    font_display: 'Alexandria', font_body: 'IBM Plex Sans Arabic', radius: 16,
   },
   hero: { slides: [], autoplay: true, interval: 6 },
   home: {
     sections: [
       { id: 'categories', enabled: true, title: 'تسوّق حسب القسم', layout: 'cards', limit: 12 },
-      { id: 'featured', enabled: true, title: 'مختارات المتجر', layout: 'carousel', limit: 12 },
-      { id: 'deals', enabled: true, title: 'عروض اليوم', layout: 'carousel', limit: 12 },
-      { id: 'best', enabled: true, title: 'الأكثر مبيعًا', layout: 'grid', limit: 8 },
-      { id: 'latest', enabled: true, title: 'أحدث المنتجات', layout: 'grid', limit: 8 },
-      { id: 'highlight', enabled: true, title: 'منتجات مميزة', layout: 'carousel', limit: 12 },
-      { id: 'suggested', enabled: true, title: 'مقترحة لك', layout: 'grid', limit: 8 },
+      { id: 'featured', enabled: true, title: 'اختيارات مؤسسة سينا', layout: 'carousel', limit: 12 },
+      { id: 'deals', enabled: true, title: 'عروض سينا', layout: 'carousel', limit: 12 },
+      { id: 'best', enabled: true, title: 'الأكثر طلبًا', layout: 'grid', limit: 8 },
+      { id: 'latest', enabled: true, title: 'وصل حديثًا', layout: 'grid', limit: 8 },
+      { id: 'highlight', enabled: true, title: 'منتجات تستحق التجربة', layout: 'carousel', limit: 12 },
+      { id: 'suggested', enabled: true, title: 'اختيارات تناسبك', layout: 'grid', limit: 8 },
     ],
   },
   contact: { phone: '', whatsapp: '', email: '', address: '', hours: '', facebook: '', instagram: '', x: '', tiktok: '', youtube: '' },
@@ -30,8 +30,8 @@ export const DEFAULTS = {
     payment_methods: [{ id: 'cod', label: 'الدفع عند الاستلام', enabled: true, note: '' }],
     guest_checkout: true, favorites: true, whatsapp_button: true, low_stock_threshold: 5,
   },
-  texts: { announcement: '', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: '', order_success_note: 'سنتواصل معك قريبًا لتأكيد الطلب.' },
-  seo: { title: 'برايت لمنتجات الألبان | منتجات طازجة كل يوم', description: 'تسوّق منتجات الألبان الطازجة والجبن والزبدة من برايت لمنتجات الألبان.', og_image: null },
+  texts: { announcement: 'مؤسسة سينا — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'مؤسسة سينا — المنظفات ومستحضرات التجميل والأدوات المنزلية في مكان واحد.', order_success_note: 'شكرًا لطلبك من مؤسسة سينا، سنتواصل معك قريبًا لتأكيد الطلب.' },
+  seo: { title: 'مؤسسة سينا | منظفات ومستحضرات تجميل وأدوات منزلية', description: 'تسوّق المنظفات ومستحضرات التجميل والأدوات المنزلية من مؤسسة سينا، كل احتياجات بيتك في مكان واحد.', og_image: null },
   meta: { setup_done: false },
 };
 export const KEYS = Object.keys(DEFAULTS);
