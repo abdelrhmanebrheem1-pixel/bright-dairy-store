@@ -45,6 +45,20 @@ async function handle(request, env) {
     const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
     return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
   }
+  // Ensure static assets have a browser-recognized MIME type.
+  if (res.ok && !res.headers.get('content-type')) {
+    const ext = p.split('.').pop().toLowerCase();
+    const mime = {
+      js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
+      json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8',
+      svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+      webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2',
+      txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8',
+      html: 'text/html; charset=utf-8',
+    }[ext] || 'application/octet-stream';
+    res = new Response(res.body, res);
+    res.headers.set('content-type', mime);
+  }
   if (p === '/sw.js') { res = new Response(res.body, res); res.headers.set('cache-control', 'no-cache'); }
   return res;
 }
