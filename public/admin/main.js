@@ -30,13 +30,13 @@ async function shell() {
   side.append(h('div', { class: 'side-brand' }, h('span', { class: 'admin-mark' }, 'س'), h('div', { class: 'admin-brand-copy' }, h('b', {}, ctx.settings.brand.name || 'مؤسسة سينا'), h('small', {}, 'إدارة المتجر والمبيعات'))), h('nav', {}, NAV.map(([k, l, ic]) => h('a', { href: '#/' + k, 'data-r': k }, icon(ic), l, k === 'orders' ? (badge = h('span', { class: 'n', hidden: true })) : null))),
     h('div', { class: 'side-foot' }, h('a', { href: '/', target: '_blank' }, icon('home'), 'عرض المتجر'), h('button', { onclick: logout }, icon('out'), 'تسجيل الخروج')));
   scrim.addEventListener('click', closeSide);
-  main.append(h('header', { class: 'top' }, h('button', { class: 'btn-icon burger', 'aria-label': 'القائمة', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, icon('menu')), title, h('span', { class: 'top-spacer' }), h('a', { class: 'top-store-link', href: '/', target: '_blank' }, icon('external'), 'معاينة المتجر')), content);
+  main.append(h('header', { class: 'top' }, h('button', { class: 'btn-icon burger', 'aria-label': 'القائمة', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, icon('menu')), title, h('span', { class: 'top-spacer' }), h('a', { class: 'top-store-link', href: '/', target: '_blank' }, icon('external-link'), 'معاينة المتجر')), content);
   clear(app).append(h('div', { class: 'shell' }, side, main), scrim);
   let token = 0;
   async function render() {
     const r = route(), my = ++token; closeSide();
     side.querySelectorAll('a[data-r]').forEach((a) => a.classList.toggle('on', a.dataset.r === r));
-    title.textContent = TITLES[r] || 'غير موجود'; document.title = `${TITLES[r] || ''} — لوحة الإدارة`;
+    title.textContent = TITLES[r] || 'غير موجود'; document.title = `مؤسسة سينا — ${TITLES[r] || 'لوحة الإدارة'}`;
     clear(content).append(h('div', { class: 'splash', style: { minHeight: '40vh' } }, h('div', { class: 'spinner' })));
     try {
       if (!LOADERS[r]) { content.replaceChildren(h('div', { class: 'content' }, h('div', { class: 'card empty' }, 'الصفحة غير موجودة'))); return; }
