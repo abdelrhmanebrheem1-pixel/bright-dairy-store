@@ -107,3 +107,65 @@ tbody tr:hover{background:#f8f9fd}tr.click{cursor:pointer}
   .form-grid{grid-template-columns:1fr}.val-row{grid-template-columns:1fr 90px auto}
 }
 @media print{body{background:#fff}}
+
+
+/* مؤسسة سينا — لوحة إدارة بهوية موحدة وتجربة تشغيل احترافية */
+:root{--ink:#172033;--navy:#172b4d;--primary:#0d9488;--primary-bright:#2dd4bf;--accent:#d6a84f;--surface:#f5f7fa;--white:#fff;--muted:#667085;--line:#e8edf3;--line-strong:#d8e0ea;--primary-soft:#e7f5f2;--primary-dark:#087c73;--radius:16px}
+body{background:#f5f7fa;color:#172033;font-size:15px}
+.shell{grid-template-columns:276px minmax(0,1fr);background:#f5f7fa}
+.side{background:linear-gradient(180deg,#172b4d 0%,#142542 100%);color:#dce5f3;border-inline-start:1px solid rgba(255,255,255,.06);box-shadow:8px 0 30px rgba(23,43,77,.06)}
+.side-brand{min-height:92px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1);gap:12px}
+.admin-mark,.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:linear-gradient(145deg,#e6c47a,#c89538);color:#172b4d;font:800 25px 'Alexandria',sans-serif;box-shadow:0 8px 18px rgba(214,168,79,.2)}
+.admin-brand-copy{display:grid;gap:2px;min-width:0}
+.admin-brand-copy b{font:700 16px 'Alexandria',sans-serif;color:#fff}
+.admin-brand-copy small{font-size:11px;color:#aebdd2;font-weight:400}
+.side nav{padding:18px 14px;gap:5px}
+.side nav a{min-height:46px;padding:11px 14px;border-radius:12px;color:#c4d0e1;gap:12px}
+.side nav a .icon{width:19px;height:19px;opacity:.9}
+.side nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.side nav a.on{background:linear-gradient(100deg,#0d9488,#0b8179);color:#fff;box-shadow:0 8px 18px rgba(13,148,136,.2)}
+.side nav a.on::before{content:"";width:3px;height:22px;border-radius:3px;background:#e3bf70;position:absolute;inset-inline-start:0}
+.side nav a{position:relative}
+.side-foot{padding:18px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.side-foot a,.side-foot button{min-height:38px;color:#dce5f3}
+.main{background:#f5f7fa}
+.top{min-height:76px;padding:14px clamp(16px,3vw,34px);background:rgba(255,255,255,.94);border-bottom:1px solid #e8edf3;box-shadow:0 2px 12px rgba(23,43,77,.035);gap:16px}
+.top h1{font:700 21px 'Alexandria',sans-serif;color:#172b4d}
+.top-spacer{flex:1}
+.top-store-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #dce8e6;border-radius:12px;background:#f4faf8;color:#087c73;font-weight:700;font-size:13px}
+.content{padding:clamp(16px,3vw,34px);gap:22px}
+.card,.kpi{border:1px solid #e8edf3;border-radius:18px;box-shadow:0 4px 18px rgba(23,43,77,.045);padding:22px}
+.card h2,.card h3{color:#172b4d;font-family:'Alexandria',sans-serif;font-weight:700}
+.kpi{padding:20px;min-height:118px;background:linear-gradient(145deg,#fff,#fbfcfe)}
+.kpi::before{width:4px;background:#d6a84f}
+.kpi .ic{color:#0d9488;opacity:.65}
+.kpi b{font-size:28px;color:#172b4d}
+.btn{border-radius:11px;min-height:43px}
+.btn-primary{background:#0d9488;box-shadow:0 5px 14px rgba(13,148,136,.14)}
+.btn-primary:hover:not([disabled]){background:#087c73}
+.btn-ghost{border-color:#dce3ec;background:#fff}
+.btn-ghost:hover{border-color:#0d9488;color:#087c73}
+.btn-danger{background:#fff0f1;color:#bd3447}
+.input,.select,.textarea{border:1px solid #dce3ec;border-radius:11px;background:#fff;min-height:44px}
+.input:focus,.select:focus,.textarea:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.1);outline:0}
+.table-wrap{border:1px solid #e8edf3;border-radius:14px;overflow:auto}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f5f8fb;color:#53627a;font-weight:700}
+td,th{padding:13px 14px;border-bottom:1px solid #edf0f5}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fbfc}
+.pill{border-radius:999px;padding:5px 10px;font-weight:700}
+.modal{border:1px solid #e7edf4;border-radius:20px;box-shadow:0 24px 80px rgba(23,43,77,.22)}
+.modal-head{background:#fbfcfe}
+.login{background:radial-gradient(circle at 18% 20%,rgba(214,168,79,.22),transparent 28%),radial-gradient(circle at 85% 78%,rgba(45,212,191,.18),transparent 32%),linear-gradient(145deg,#172b4d,#101d35);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+.login-brand{display:flex;align-items:center;gap:13px;color:#fff;text-align:start}
+.login-brand>div:last-child{display:grid;gap:2px}
+.login-brand b{font:700 22px 'Alexandria',sans-serif}
+.login-brand small{color:#b9c8da;font-size:13px}
+.login .card{border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.login .card h1{font:700 22px 'Alexandria',sans-serif;color:#172b4d}
+.err-box{border-radius:12px}
+.media-item{border-radius:15px;box-shadow:0 3px 12px rgba(23,43,77,.04)}
+.media-item:hover,.media-item.sel{border-color:#0d9488;box-shadow:0 8px 22px rgba(13,148,136,.12)}
+.sticky-save{border-radius:0 0 14px 14px}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{width:286px}.top{min-height:66px}.top h1{font-size:18px}.top-store-link{padding:8px 10px;font-size:12px}}
