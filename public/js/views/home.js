@@ -16,7 +16,8 @@ const HREF = { featured: '/search?section=featured', deals: '/search?section=dea
 export async function render() {
   const root = h('div', {});
   if (!S().meta.setup_done && !state.preview && !S().brand.name) root.append(h('div', { class: 'container' }, h('div', { class: 'setup-note' }, h('b', {}, 'المتجر قيد الإعداد. '), 'أضف اسم المتجر والمنتجات من لوحة الإدارة /admin ثم أعد تحميل الصفحة.')));
-  const heroNode = hero();\n  if (heroNode) root.append(heroNode);
+  const heroNode = hero();
+  if (heroNode) root.append(heroNode);
   const holder = h('div', {}, h('div', { class: 'container section' }, skeletonGrid(4)));
   root.append(holder);
   const { sections } = await api('/api/home');
