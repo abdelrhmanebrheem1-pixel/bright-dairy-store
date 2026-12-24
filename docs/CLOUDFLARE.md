@@ -1,5 +1,9 @@
 # Cloudflare — برايت لمنتجات الألبان
 
+## الروابط المنشورة
+- المتجر: https://bright-dairy-store.sayed-alattar.workers.dev/
+- لوحة الإدارة: https://bright-dairy-store.sayed-alattar.workers.dev/admin/
+
 تم إنشاء الموارد الفعلية وربطها في `wrangler.toml`:
 - Worker: `bright-dairy-store`
 - D1: `bright-dairy-db`
