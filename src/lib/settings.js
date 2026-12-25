@@ -7,7 +7,7 @@ export const SECTION_IDS = ['categories', 'featured', 'deals', 'best', 'latest',
 export const COLOR_KEYS = ['ink', 'navy', 'primary', 'primary_bright', 'accent', 'surface', 'white', 'muted'];
 
 export const DEFAULTS = {
-  brand: { name: 'طيور ومجمدات أبو عبد الرحمن', tagline: 'طيور ومجمدات مختارة بعناية وجودة تثق بها', description: 'متجر طيور ومجمدات أبو عبد الرحمن متخصص في الطيور والدواجن واللحوم والأسماك والخضروات والمنتجات المجمدة فقط.', logo: null, favicon: null },
+  brand: { name: 'المصطفي للحوم والدواجن', tagline: 'لحوم ودواجن ومجمدات مختارة بعناية', description: 'متجر المصطفي للحوم والدواجن متخصص في اللحوم والدواجن والمنتجات المجمدة.', logo: null, favicon: null },
   theme: {
     colors: { ink: '#24201D', navy: '#3C1018', primary: '#8B1E2D', primary_bright: '#B92D42', accent: '#D6AD62', surface: '#FBF8F1', white: '#FFFFFF', muted: '#667085' },
     font_display: 'Alexandria', font_body: 'IBM Plex Sans Arabic', radius: 16,
@@ -16,7 +16,7 @@ export const DEFAULTS = {
   home: {
     sections: [
       { id: 'categories', enabled: true, title: 'تسوّق حسب القسم', layout: 'cards', limit: 12 },
-      { id: 'featured', enabled: true, title: 'اختيارات طيور ومجمدات أبو عبد الرحمن', layout: 'carousel', limit: 12 },
+      { id: 'featured', enabled: true, title: 'اختيارات المصطفي للحوم والدواجن', layout: 'carousel', limit: 12 },
       { id: 'deals', enabled: true, title: 'عروض خاصة', layout: 'carousel', limit: 12 },
       { id: 'best', enabled: true, title: 'الأكثر طلبًا', layout: 'grid', limit: 8 },
       { id: 'latest', enabled: true, title: 'وصل حديثًا', layout: 'grid', limit: 8 },
@@ -30,8 +30,8 @@ export const DEFAULTS = {
     payment_methods: [{ id: 'cod', label: 'الدفع عند الاستلام', enabled: true, note: '' }],
     guest_checkout: true, favorites: true, whatsapp_button: true, low_stock_threshold: 5,
   },
-  texts: { announcement: 'طيور ومجمدات أبو عبد الرحمن — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'طيور ومجمدات أبو عبد الرحمن — كل اختيارات المجمدات في مكان واحد.', order_success_note: 'شكرًا لطلبك من طيور ومجمدات أبو عبد الرحمن، سنتواصل معك قريبًا لتأكيد الطلب.' },
-  seo: { title: 'طيور ومجمدات أبو عبد الرحمن | دواجن ولحوم وأسماك ومجمدات', description: 'تسوّق الطيور والدواجن واللحوم والأسماك والخضروات والمنتجات المجمدة من طيور ومجمدات أبو عبد الرحمن.', og_image: null },
+  texts: { announcement: 'المصطفي للحوم والدواجن — جودة عالية وأسعار مناسبة', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'المصطفي للحوم والدواجن — كل اختيارات المجمدات في مكان واحد.', order_success_note: 'شكرًا لطلبك من المصطفي للحوم والدواجن، سنتواصل معك قريبًا لتأكيد الطلب.' },
+  seo: { title: 'المصطفي للحوم والدواجن | لحوم ودواجن ومجمدات', description: 'تسوّق الطيور والدواجن واللحوم والأسماك والخضروات والمنتجات المجمدة من المصطفي للحوم والدواجن.', og_image: null },
   meta: { setup_done: false },
 };
 export const KEYS = Object.keys(DEFAULTS);
