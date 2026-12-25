@@ -358,3 +358,34 @@ body{background:#f5f7fa}
 
 .brand .brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e7c77f,#c9973d);color:#172b4d;font:800 22px 'Alexandria',sans-serif;box-shadow:0 5px 14px rgba(214,168,79,.18)}
 .brand img{max-height:42px}
+
+
+/* Al Mostafa: show the complete homepage banner without cropping or dark overlays */
+.hero-image-only .hero-box{
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  min-height:0!important;
+  background:#fff!important;
+}
+.hero-image-only .hero-slide{
+  align-items:center!important;
+}
+.hero-image-only .hero-slide picture{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+}
+.hero-image-only .hero-slide img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.hero-image-only .hero-slide::before{
+  display:none!important;
+  opacity:0!important;
+  background:none!important;
+}
