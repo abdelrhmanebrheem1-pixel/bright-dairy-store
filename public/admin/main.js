@@ -17,7 +17,7 @@ function authScreen(needsSetup) {
       .then(start).catch((x) => { err.textContent = errMsg(x); err.hidden = false; btn.disabled = false; }); } },
     h('h1', {}, needsSetup ? 'إعداد لوحة الإدارة' : 'تسجيل دخول الإدارة'), needsSetup ? h('p', { class: 'hint', style: { margin: 0 } }, 'أنشئ حساب المدير الأول. رمز الإعداد هو قيمة السر ADMIN_SETUP_TOKEN المضبوط في Cloudflare.') : null,
     needsSetup ? field('رمز الإعداد', f.token) : null, field('اسم المستخدم', f.username), field('كلمة المرور', f.password, needsSetup ? '10 أحرف على الأقل' : null), err, h('button', { class: 'btn btn-primary', type: 'submit' }, needsSetup ? 'إنشاء الحساب والدخول' : 'دخول'));
-  clear(app).append(h('div', { class: 'login' }, h('div', { class: 'login-brand' }, h('span', { class: 'brand-mark' }, 'س'), h('div', {}, h('b', {}, 'مؤسسة سينا'), h('small', {}, 'إدارة المتجر باحتراف'))), form)); f[needsSetup ? 'token' : 'username'].focus();
+  clear(app).append(h('div', { class: 'login' }, h('div', { class: 'login-brand' }, h('span', { class: 'brand-mark' }, 'م'), h('div', {}, h('b', {}, 'المصطفي للحوم والدواجن'), h('small', {}, 'إدارة المتجر باحتراف'))), form)); f[needsSetup ? 'token' : 'username'].focus();
 }
 
 async function shell() {
@@ -27,7 +27,7 @@ async function shell() {
   const closeSide = () => { side.classList.remove('open'); scrim.classList.remove('open'); };
   const logout = async () => { await api('/api/admin/logout', { method: 'POST' }).catch(() => {}); location.hash = ''; location.reload(); };
   let badge;
-  side.append(h('div', { class: 'side-brand' }, h('span', { class: 'admin-mark' }, 'س'), h('div', { class: 'admin-brand-copy' }, h('b', {}, ctx.settings.brand.name || 'مؤسسة سينا'), h('small', {}, 'إدارة المتجر والمبيعات'))), h('nav', {}, NAV.map(([k, l, ic]) => h('a', { href: '#/' + k, 'data-r': k }, icon(ic), l, k === 'orders' ? (badge = h('span', { class: 'n', hidden: true })) : null))),
+  side.append(h('div', { class: 'side-brand' }, h('span', { class: 'admin-mark' }, 'م'), h('div', { class: 'admin-brand-copy' }, h('b', {}, ctx.settings.brand.name || 'المصطفي للحوم والدواجن'), h('small', {}, 'إدارة المتجر والمبيعات'))), h('nav', {}, NAV.map(([k, l, ic]) => h('a', { href: '#/' + k, 'data-r': k }, icon(ic), l, k === 'orders' ? (badge = h('span', { class: 'n', hidden: true })) : null))),
     h('div', { class: 'side-foot' }, h('a', { href: '/', target: '_blank' }, icon('home'), 'عرض المتجر'), h('button', { onclick: logout }, icon('out'), 'تسجيل الخروج')));
   scrim.addEventListener('click', closeSide);
   main.append(h('header', { class: 'top' }, h('button', { class: 'btn-icon burger', 'aria-label': 'القائمة', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, icon('menu')), title, h('span', { class: 'top-spacer' }), h('a', { class: 'top-store-link', href: '/', target: '_blank' }, icon('external-link'), 'معاينة المتجر')), content);
@@ -36,7 +36,7 @@ async function shell() {
   async function render() {
     const r = route(), my = ++token; closeSide();
     side.querySelectorAll('a[data-r]').forEach((a) => a.classList.toggle('on', a.dataset.r === r));
-    title.textContent = TITLES[r] || 'غير موجود'; document.title = `مؤسسة سينا — ${TITLES[r] || 'لوحة الإدارة'}`;
+    title.textContent = TITLES[r] || 'غير موجود'; document.title = `المصطفي للحوم والدواجن — ${TITLES[r] || 'لوحة الإدارة'}`;
     clear(content).append(h('div', { class: 'splash', style: { minHeight: '40vh' } }, h('div', { class: 'spinner' })));
     try {
       if (!LOADERS[r]) { content.replaceChildren(h('div', { class: 'content' }, h('div', { class: 'card empty' }, 'الصفحة غير موجودة'))); return; }
