@@ -7,17 +7,17 @@ export const SECTION_IDS = ['categories', 'featured', 'deals', 'best', 'latest',
 export const COLOR_KEYS = ['ink', 'navy', 'primary', 'primary_bright', 'accent', 'surface', 'white', 'muted'];
 
 export const DEFAULTS = {
-  brand: { name: 'مؤسسة سينا', tagline: 'كل احتياجات بيتك في مكان واحد', description: 'وجهتك المتكاملة للمنظفات ومستحضرات التجميل والأدوات المنزلية، اختيارات متنوعة وجودة تثق بها وأسعار تناسب بيتك.', logo: null, favicon: null },
+  brand: { name: 'طيور ومجمدات أبو عبد الرحمن', tagline: 'اختيارات طازجة ومجمدات بجودة تثق بها', description: 'متجر طيور ومجمدات أبو عبد الرحمن لمنتجات الدواجن واللحوم والأسماك والمجمدات، جودة ممتازة وأسعار مناسبة.', logo: null, favicon: null },
   theme: {
-    colors: { ink: '#172033', navy: '#172B4D', primary: '#0D9488', primary_bright: '#2DD4BF', accent: '#D6A84F', surface: '#F5F7FA', white: '#FFFFFF', muted: '#667085' },
+    colors: { ink: '#24201D', navy: '#3C1018', primary: '#8B1E2D', primary_bright: '#B92D42', accent: '#D6AD62', surface: '#FBF8F1', white: '#FFFFFF', muted: '#667085' },
     font_display: 'Alexandria', font_body: 'IBM Plex Sans Arabic', radius: 16,
   },
   hero: { slides: [], autoplay: true, interval: 6 },
   home: {
     sections: [
       { id: 'categories', enabled: true, title: 'تسوّق حسب القسم', layout: 'cards', limit: 12 },
-      { id: 'featured', enabled: true, title: 'اختيارات مؤسسة سينا', layout: 'carousel', limit: 12 },
-      { id: 'deals', enabled: true, title: 'عروض سينا', layout: 'carousel', limit: 12 },
+      { id: 'featured', enabled: true, title: 'اختيارات طيور ومجمدات أبو عبد الرحمن', layout: 'carousel', limit: 12 },
+      { id: 'deals', enabled: true, title: 'عروض خاصة', layout: 'carousel', limit: 12 },
       { id: 'best', enabled: true, title: 'الأكثر طلبًا', layout: 'grid', limit: 8 },
       { id: 'latest', enabled: true, title: 'وصل حديثًا', layout: 'grid', limit: 8 },
       { id: 'highlight', enabled: true, title: 'منتجات تستحق التجربة', layout: 'carousel', limit: 12 },
@@ -30,8 +30,8 @@ export const DEFAULTS = {
     payment_methods: [{ id: 'cod', label: 'الدفع عند الاستلام', enabled: true, note: '' }],
     guest_checkout: true, favorites: true, whatsapp_button: true, low_stock_threshold: 5,
   },
-  texts: { announcement: 'مؤسسة سينا — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'مؤسسة سينا — المنظفات ومستحضرات التجميل والأدوات المنزلية في مكان واحد.', order_success_note: 'شكرًا لطلبك من مؤسسة سينا، سنتواصل معك قريبًا لتأكيد الطلب.' },
-  seo: { title: 'مؤسسة سينا | منظفات ومستحضرات تجميل وأدوات منزلية', description: 'تسوّق المنظفات ومستحضرات التجميل والأدوات المنزلية من مؤسسة سينا، كل احتياجات بيتك في مكان واحد.', og_image: null },
+  texts: { announcement: 'طيور ومجمدات أبو عبد الرحمن — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'طيور ومجمدات أبو عبد الرحمن — المنظفات ومستحضرات التجميل والأدوات المنزلية في مكان واحد.', order_success_note: 'شكرًا لطلبك من طيور ومجمدات أبو عبد الرحمن، سنتواصل معك قريبًا لتأكيد الطلب.' },
+  seo: { title: 'طيور ومجمدات أبو عبد الرحمن | منظفات ومستحضرات تجميل وأدوات منزلية', description: 'تسوّق المنظفات ومستحضرات التجميل والأدوات المنزلية من طيور ومجمدات أبو عبد الرحمن، كل احتياجات بيتك في مكان واحد.', og_image: null },
   meta: { setup_done: false },
 };
 export const KEYS = Object.keys(DEFAULTS);
