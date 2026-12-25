@@ -389,3 +389,34 @@ body{background:#f5f7fa}
   opacity:0!important;
   background:none!important;
 }
+
+/* Al Mostafa: larger, clearer category cards */
+.cats:not(.circles) .cat-card{
+  aspect-ratio:5/4;
+  min-height:190px;
+  border-radius:18px;
+  box-shadow:0 10px 26px rgba(23,43,77,.12);
+}
+.cats:not(.circles) .cat-card::after{
+  background:linear-gradient(to top,rgba(9,18,35,.94),rgba(9,18,35,.12) 76%);
+}
+.cats:not(.circles) .cat-card>span{
+  display:block;
+  width:100%;
+  padding:18px 18px 16px;
+  font-size:clamp(18px,2vw,22px);
+  line-height:1.45;
+  font-weight:700;
+  text-shadow:0 1px 3px rgba(0,0,0,.35);
+}
+.cats:not(.circles) .cat-card small{
+  margin-top:3px;
+  font-size:14px;
+  font-weight:500;
+}
+@media(max-width:720px){
+  .cats:not(.circles){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cats:not(.circles) .cat-card{min-height:150px;aspect-ratio:1/1}
+  .cats:not(.circles) .cat-card>span{padding:12px;font-size:17px}
+  .cats:not(.circles) .cat-card small{font-size:12px}
+}
