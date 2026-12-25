@@ -7,7 +7,7 @@ export const SECTION_IDS = ['categories', 'featured', 'deals', 'best', 'latest',
 export const COLOR_KEYS = ['ink', 'navy', 'primary', 'primary_bright', 'accent', 'surface', 'white', 'muted'];
 
 export const DEFAULTS = {
-  brand: { name: 'طيور ومجمدات أبو عبد الرحمن', tagline: 'اختيارات طازجة ومجمدات بجودة تثق بها', description: 'متجر طيور ومجمدات أبو عبد الرحمن لمنتجات الدواجن واللحوم والأسماك والمجمدات، جودة ممتازة وأسعار مناسبة.', logo: null, favicon: null },
+  brand: { name: 'طيور ومجمدات أبو عبد الرحمن', tagline: 'طيور ومجمدات مختارة بعناية وجودة تثق بها', description: 'متجر طيور ومجمدات أبو عبد الرحمن متخصص في الطيور والدواجن واللحوم والأسماك والخضروات والمنتجات المجمدة فقط.', logo: null, favicon: null },
   theme: {
     colors: { ink: '#24201D', navy: '#3C1018', primary: '#8B1E2D', primary_bright: '#B92D42', accent: '#D6AD62', surface: '#FBF8F1', white: '#FFFFFF', muted: '#667085' },
     font_display: 'Alexandria', font_body: 'IBM Plex Sans Arabic', radius: 16,
@@ -30,8 +30,8 @@ export const DEFAULTS = {
     payment_methods: [{ id: 'cod', label: 'الدفع عند الاستلام', enabled: true, note: '' }],
     guest_checkout: true, favorites: true, whatsapp_button: true, low_stock_threshold: 5,
   },
-  texts: { announcement: 'طيور ومجمدات أبو عبد الرحمن — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'طيور ومجمدات أبو عبد الرحمن — المنظفات ومستحضرات التجميل والأدوات المنزلية في مكان واحد.', order_success_note: 'شكرًا لطلبك من طيور ومجمدات أبو عبد الرحمن، سنتواصل معك قريبًا لتأكيد الطلب.' },
-  seo: { title: 'طيور ومجمدات أبو عبد الرحمن | منظفات ومستحضرات تجميل وأدوات منزلية', description: 'تسوّق المنظفات ومستحضرات التجميل والأدوات المنزلية من طيور ومجمدات أبو عبد الرحمن، كل احتياجات بيتك في مكان واحد.', og_image: null },
+  texts: { announcement: 'طيور ومجمدات أبو عبد الرحمن — جودة تختارها وراحة تليق ببيتك', hero_cta: 'تسوّق الآن', add_to_cart: 'أضف للسلة', checkout_button: 'إتمام الطلب', footer_note: 'طيور ومجمدات أبو عبد الرحمن — كل اختيارات المجمدات في مكان واحد.', order_success_note: 'شكرًا لطلبك من طيور ومجمدات أبو عبد الرحمن، سنتواصل معك قريبًا لتأكيد الطلب.' },
+  seo: { title: 'طيور ومجمدات أبو عبد الرحمن | دواجن ولحوم وأسماك ومجمدات', description: 'تسوّق الطيور والدواجن واللحوم والأسماك والخضروات والمنتجات المجمدة من طيور ومجمدات أبو عبد الرحمن.', og_image: null },
   meta: { setup_done: false },
 };
 export const KEYS = Object.keys(DEFAULTS);
